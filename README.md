@@ -1,7 +1,5 @@
-# ejercicio-alumno
+# TP - Haskell Chef - Clase 18/05
 
-## Integrantes
+## Participante
 
-- integrante1 (usuario github)
-- integrante2 (usuario github)
-...
+- Martín Bianchimano
