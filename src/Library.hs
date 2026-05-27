@@ -86,10 +86,8 @@ cocinar unParticipante = foldl (\plato trucos -> trucos plato) (especialidad unP
 esMejorQue :: Plato -> Plato -> Bool 
 esMejorQue unPlato otroPlato = (((dificultad unPlato) > (dificultad otroPlato))) && ((sum.map snd $ componentes unPlato) > (sum.map snd $ componentes otroPlato))
 
-{-
 participanteEstrella :: [Participante] -> Participante
-participanteEstrella [x:xs] 
-    | length [unosParticipantes] == 1 = head [unosParticipantes]
-    | otherwise = 
-
--}
+participanteEstrella (x:[]) = x -- Caso Base
+participanteEstrella (x:xs) -- Caso Recursivo
+    | esMejorQue (cocinar x) (cocinar (participanteEstrella xs)) = x
+    | otherwise = participanteEstrella xs
